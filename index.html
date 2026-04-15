@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان المفاهيم العلمية - قيس جازي</title>
+    
+    <!-- خطوط أكاديمية للطباعة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات صفحة الامتحان (A4 Paper Style) */
+        body {
+            background-color: #e2e8f0;
+            font-family: 'Amiri', serif;
+            color: #111;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .exam-paper {
+            background-color: #fff;
+            width: 100%;
+            max-width: 21cm;
+            min-height: 29.7cm;
+            padding: 2.5cm 2cm;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* الترويسة */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        .header h1, .header h2, .header h3 {
+            margin: 5px 0;
+            font-weight: 700;
+        }
+        .header h1 { font-size: 1.4rem; }
+        .header h2 { font-size: 1.2rem; }
+        .header h3 { font-size: 1.1rem; }
+
+        /* تفاصيل الامتحان */
+        .exam-info {
+            text-align: center;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* بيانات الطالب */
+        .student-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            gap: 10px;
+        }
+        .input-line {
+            display: inline-flex;
+            align-items: flex-end;
+            white-space: nowrap;
+        }
+        .input-line span {
+            margin-left: 5px;
+        }
+        .input-line input {
+            border: none;
+            border-bottom: 1px dashed #000;
+            background: transparent;
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            outline: none;
+            width: 150px;
+            text-align: center;
+        }
+
+        /* التعليمات */
+        .instructions {
+            text-align: justify;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* تنسيق الأسئلة */
+        .question-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .paragraph-text {
+            font-size: 1.3rem;
+            line-height: 2.2;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+        
+        /* الكلمات الإنجليزية داخل النص */
+        .eng-word {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            direction: ltr;
+            display: inline-block;
+            margin: 0 4px;
+        }
+
+        /* صندوق الإجابة */
+        .answer-box-container {
+            border: 2px solid #333;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #fafafa;
+        }
+        .answer-box {
+            width: 100%;
+            min-height: 180px;
+            border: none;
+            background: transparent;
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            line-height: 2.2;
+            resize: vertical;
+            outline: none;
+        }
+
+        /* أسئلة ضع دائرة */
+        .mcq-item {
+            margin-bottom: 25px;
+        }
+        .mcq-question {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 20px;
+        }
+        .mcq-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        .mcq-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 0; background-color: #fff; }
+            .exam-paper { box-shadow: none; padding: 15px; }
+            .student-details { flex-direction: column; }
+            .input-line input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="exam-paper">
+        
+        <!-- الترويسة الأكاديمية -->
+        <div class="header">
+            <h1>جَامِعَةُ إِرْبِد الأَهْلِيَّة - كُلِّيَّةُ الآدَابِ وَالْفُنُونِ - قِسْمُ مُتَطَلَّبَاتِ الْجَامِعَةِ</h1>
+            <h2>مَسَاقُ: مَهَارَاتِ التَّفْكِيرِ النَّاقِدِ وَحَلِّ الْمُشْكِلَاتِ</h2>
+            <h3>مُدَرِّسُ الْمَسَاقِ: أ. قَيْس جَازِي</h3>
+        </div>
+
+        <!-- تفاصيل وقت الامتحان -->
+        <div class="exam-info">
+            الشُّعْبَةُ رَقْم: (1)، قَاعَةُ: B305، السَّاعَةُ: 10:00 - 11:30 صَبَاحاً<br>
+            الامْتِحَانُ النِّصْفِيُّ، الْفَصْلُ الدِّرَاسِيُّ الأَوَّلُ 2025-2026، الْيَوْمُ وَالتَّارِيخُ: الأَحَد 19/4/2026
+        </div>
+
+        <!-- بيانات الطالب -->
+        <div class="student-details">
+            <div class="input-line">
+                <span>الِاسْمُ:</span>
+                <input type="text" placeholder=".............................">
+            </div>
+            <div class="input-line">
+                <span>الرَّقْمُ الْجَامِعِيُّ:</span>
+                <input type="text" placeholder=".............................">
+            </div>
+            <div class="input-line">
+                <span>الرَّقْمُ التَّسَلْسُلِيُّ:</span>
+                <input type="text" style="width: 80px;">
+            </div>
+        </div>
+
+        <!-- التعليمات -->
+        <div class="instructions">
+            أَرْجُو مِنْ أَبْنَائِي وَبَنَاتِي الطَّلَبَةِ الأَعِزَّاءِ الإِجَابَةَ عَنِ الأَسْئِلَةِ الآتِيَةِ، وَعَدَدُهَا سُؤَالَانِ (2)، (مِنَ الْعَلَامَةِ الْكُلِّيَّةِ). وَالأَسْئِلَةُ هِيَ: (نَمُوذَج A).
+        </div>
+
+        <!-- السؤال الأول: تحليل الفقرة -->
+        <div class="question-title">السُّؤَالُ الأَوَّلُ: (15 عَلَامَة) - التَّحْلِيلُ وَالِاسْتِنْتَاجُ.</div>
+        
+        <div class="paragraph-text">
+            إِنَّ الْمَعْرِفَةَ <span class="eng-word">Knowledge</span> لَيْسَتْ مُجَرَّدَ تَرَاكُمٍ لِلْمَعْلُومَاتِ، بَلْ هِيَ نِتَاجٌ لِعَمَلِيَّةِ التَّفْكِيرِ <span class="eng-word">Thinking</span> الْمَنْهَجِيِّ. وَيُعْتَبَرُ النَّقْدُ <span class="eng-word">Criticism</span> الأَدَاةَ الأَهَمَّ لِتَنْقِيَةِ هَذِهِ الْمَعْرِفَةِ وَفَحْصِهَا. وَالذِّهْنُ <span class="eng-word">Mind</span> الْبَشَرِيُّ يَحْتَاجُ بِاسْتِمْرَارٍ إِلَى إِدَارَةِ التَّفْكِيرِ <span class="eng-word">Thinking Management</span> لِكَيْ يَنْتَقِلَ بِفَاعِلِيَّةٍ مِنْ مَرْحَلَةِ التَّعَلُّمِ <span class="eng-word">Learning</span>، الَّتِي هِيَ عَمَلِيَّةٌ ذَاتِيَّةٌ دَافِعِيَّةٌ، إِلَى مَرْحَلَةِ التَّعْلِيمِ <span class="eng-word">Education</span> الَّتِي تُمَثِّلُ نَقْلاً لِلْخِبْرَاتِ وَتَوْجِيهاً. فَإِنَّ الْمَفَاهِيمَ الْعِلْمِيَّةَ <span class="eng-word">Scientific Concepts</span> لَا تُبْنَى وَلَا تَتَطَوَّرُ إِلَّا بِذِهْنٍ نَاقِدٍ يُمَيِّزُ بَيْنَ الصَّوَابِ وَالْخَطَأِ، وَعَقْلٍ مُدْرِكٍ يَرْبِطُ بَيْنَ الْمُعْطَيَاتِ لِصِنَاعَةِ الْقَرَارِ السَّلِيمِ.
+        </div>
+
+        <p style="font-weight: bold; font-size: 1.1rem; margin-bottom: 10px;">بِنَاءً عَلَى الْفِقْرَةِ السَّابِقَةِ، حَلِّلِ الْعَلَاقَةَ بَيْنَ التَّعَلُّمِ وَالتَّعْلِيمِ، وَدَوْرَ النَّقْدِ فِي بِنَاءِ الْمَفَاهِيمِ مَعَ الشَّرْحِ فِي الصُّنْدُوقِ التَّالِي:</p>
+        
+        <!-- صندوق الإجابة المفتوح -->
+        <div class="answer-box-container">
+            <textarea class="answer-box" spellcheck="false">
+أولاً: 
+
+ثانياً: 
+
+ثالثاً: 
+
+رابعاً: 
+            </textarea>
+        </div>
+
+        <!-- السؤال الثاني: ضع دائرة -->
+        <div class="question-title">السُّؤَالُ الثَّانِي: (10 عَلَامَات) - اخْتَرِ الإِجَابَةَ الصَّحِيحَةَ فِيمَا يَلِي (ضَعْ دَائِرَةً):</div>
+
+        <!-- السؤال 1 -->
+        <div class="mcq-item">
+            <div class="mcq-question">1. حَسَبَ الْفِقْرَةِ، مَا هُوَ الْمُصْطَلَحُ الإِنْجِلِيزِيُّ الدَّالُّ عَلَى "إِدَارَةِ التَّفْكِيرِ"؟</div>
+            <div class="mcq-options">
+                <label class="mcq-option"><input type="radio" name="q1"> أ) Scientific Concepts</label>
+                <label class="mcq-option"><input type="radio" name="q1"> ب) Thinking Management</label>
+                <label class="mcq-option"><input type="radio" name="q1"> ج) Critical Thinking</label>
+                <label class="mcq-option"><input type="radio" name="q1"> د) Education Process</label>
+            </div>
+        </div>
+
+        <!-- السؤال 2 -->
+        <div class="mcq-item">
+            <div class="mcq-question">2. تُوصَفُ عَمَلِيَّةُ "التَّعَلُّمِ" فِي النَّصِّ السَّابِقِ عَلَى أَنَّهَا:</div>
+            <div class="mcq-options">
+                <label class="mcq-option"><input type="radio" name="q2"> أ) نَقْلٌ وَتَوْجِيهٌ لِلْمَعْلُومَاتِ.</label>
+                <label class="mcq-option"><input type="radio" name="q2"> ب) عَمَلِيَّةٌ ذَاتِيَّةٌ دَافِعِيَّةٌ.</label>
+                <label class="mcq-option"><input type="radio" name="q2"> ج) نِتَاجٌ لِلْمُجْتَمَعِ الْمُحِيطِ فَقَطْ.</label>
+                <label class="mcq-option"><input type="radio" name="q2"> د) تَرَاكُمٌ عَشْوَائِيٌّ لِلْخِبْرَاتِ.</label>
+            </div>
+        </div>
+
+        <!-- السؤال 3 -->
+        <div class="mcq-item">
+            <div class="mcq-question">3. الأَدَاةُ الأَهَمُّ لِتَنْقِيَةِ الْمَعْرِفَةِ وَفَحْصِهَا كَمَا جَاءَ فِي النَّصِّ هِيَ:</div>
+            <div class="mcq-options">
+                <label class="mcq-option"><input type="radio" name="q3"> أ) النَّقْدُ.</label>
+                <label class="mcq-option"><input type="radio" name="q3"> ب) التَّعْلِيمُ.</label>
+                <label class="mcq-option"><input type="radio" name="q3"> ج) التَّلْقِينُ وَالْحِفْظُ.</label>
+                <label class="mcq-option"><input type="radio" name="q3"> د) التَّجَارِبُ الْعَامَّةُ.</label>
+            </div>
+        </div>
+
+        <!-- السؤال 4 -->
+        <div class="mcq-item">
+            <div class="mcq-question">4. كَيْفَ تُبْنَى وَتَتَطَوَّرُ "الْمَفَاهِيمُ الْعِلْمِيَّةُ" بِفَاعِلِيَّةٍ؟</div>
+            <div class="mcq-options">
+                <label class="mcq-option"><input type="radio" name="q4"> أ) عَبْرَ الْحِفْظِ وَالتِّكْرَارِ الْمُسْتَمِرِّ.</label>
+                <label class="mcq-option"><input type="radio" name="q4"> ب) بِذِهْنٍ نَاقِدٍ يُمَيِّزُ بَيْنَ الصَّوَابِ وَالْخَطَأِ.</label>
+                <label class="mcq-option"><input type="radio" name="q4"> ج) بِتَجَنُّبِ طَرْحِ الأَسْئِلَةِ الصَّعْبَةِ.</label>
+                <label class="mcq-option"><input type="radio" name="q4"> د) بِالِاعْتِمَادِ عَلَى الْخِبْرَاتِ السَّابِقَةِ دُونَ تَحْلِيلٍ.</label>
+            </div>
+        </div>
+
+        <!-- السؤال 5 -->
+        <div class="mcq-item">
+            <div class="mcq-question">5. إِلَى مَاذَا يَحْتَاجُ الذِّهْنُ الْبَشَرِيُّ لِلِانْتِقَالِ مِنْ مَرْحَلَةِ التَّعَلُّمِ إِلَى مَرْحَلَةِ التَّعْلِيمِ؟</div>
+            <div class="mcq-options">
+                <label class="mcq-option"><input type="radio" name="q5"> أ) إِلَى إِدَارَةِ التَّفْكِيرِ.</label>
+                <label class="mcq-option"><input type="radio" name="q5"> ب) إِلَى بِيئَةٍ هَادِئَةٍ فَقَطْ.</label>
+                <label class="mcq-option"><input type="radio" name="q5"> ج) إِلَى تَجَاهُلِ الْمُعْطَيَاتِ الْجَدِيدَةِ.</label>
+                <label class="mcq-option"><input type="radio" name="q5"> د) إِلَى الاسْتِقْرَارِ الْعَاطِفِيِّ فَقَطْ.</label>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; font-weight: bold; font-size: 1.2rem;">
+            انْتَهَتِ الأَسْئِلَةُ .. مَعَ تَمَنِّيَاتِي لَكُمْ بِالتَّوْفِيقِ وَالنَّجَاحِ
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+```
